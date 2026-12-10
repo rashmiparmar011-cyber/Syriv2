@@ -4702,7 +4702,7 @@
             </div>
             <div class="p-3">
               <div class="row g-3 mb-3">
-                <div class="col-md-6 hide-for-slt">
+                <div class="col-md-6">
                   <label class="form-label">Project ID</label>
                   <div class="input-group shadow-sm">
                     <input type="text" class="form-control bg-light text-primary fw-600 font-monospace" id="regProjectId" required readonly placeholder="Auto-populated">
@@ -4715,7 +4715,7 @@
                 </div>
               </div>
               <div class="row g-3">
-                <div class="col-md-4 hide-for-slt">
+                <div class="col-md-4">
                   <label class="form-label">Strength</label>
                   <input type="text" class="form-control" id="regStrength" required readonly placeholder="Auto-populated">
                 </div>
@@ -4723,7 +4723,7 @@
                   <label class="form-label">Dosage Form</label>
                   <input type="text" class="form-control" id="regDosage" required readonly placeholder="Auto-populated">
                 </div>
-                <div class="col-md-4 hide-for-slt">
+                <div class="col-md-4">
                   <label class="form-label">Pack Size</label>
                   <input type="text" class="form-control" id="regPackSize" readonly placeholder="Auto-populated">
                 </div>
@@ -4735,7 +4735,7 @@
             <div class="card-header-bar"><h6>Strategy Details</h6></div>
             <div class="p-3">
               <div class="row g-3 mb-3">
-                <div class="col-md-6 hide-for-slt">
+                <div class="col-md-6">
                   <label class="form-label">Indication</label>
                   <input type="text" class="form-control" id="regIndication" placeholder="e.g. Hypertension">
                 </div>
@@ -13908,11 +13908,11 @@
           : `<div class="d-flex align-items-center justify-content-center text-muted small"><i class="fa fa-file ms-2 opacity-25 fs-5"></i></div>`;
 
         return `<tr>
-          <td class="font-monospace fw-600 text-nowrap hide-for-slt">${r.projectId || ''}</td>
+          <td class="font-monospace fw-600 text-nowrap">${r.projectId || ''}</td>
           <td class="fw-600">${r.productName}</td>
-          <td class="hide-for-slt">${r.strength}</td>
-          <td class="hide-for-slt">${r.packSize || ''}</td>
-          <td class="hide-for-slt">${r.indication || ''}</td>
+          <td>${r.strength}</td>
+          <td>${r.packSize || ''}</td>
+          <td>${r.indication || ''}</td>
           <td>
             <div class="d-flex flex-wrap gap-1">
               ${(Array.isArray(r.targetPopulation) ? r.targetPopulation : (r.targetPopulation ? r.targetPopulation.split(',').map(s => s.trim()) : [])).map(p => `<span class="badge bg-light text-muted border border-secondary-subtle">${p}</span>`).join('')}
@@ -14354,11 +14354,11 @@
     <div class="table-wrapper">
       <table class="data-table">
         <thead><tr>
-          <th class="hide-for-slt">Project ID</th>
+          <th>Project ID</th>
           <th>Product Name</th>
-          <th class="hide-for-slt">Strength</th>
-          <th class="hide-for-slt">Pack Size</th>
-          <th class="hide-for-slt">Indication</th>
+          <th>Strength</th>
+          <th>Pack Size</th>
+          <th>Indication</th>
           <th>Target Population</th>
           <th>Market</th>
           <th>RLD Availability</th>
