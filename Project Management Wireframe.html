@@ -4830,22 +4830,6 @@
             </div>
           </div>
 
-          <div class="card mb-4">
-            <div class="card-header-bar"><h6>Approval Decision</h6></div>
-            <div class="p-3">
-              <div class="row g-3">
-                <div class="col-md-12">
-                  <label class="form-label">Approval Status</label>
-                  <select class="form-select" id="regApprovalStatus">
-                    <option value="Pending">Pending</option>
-                    <option value="Under Review">Under Review</option>
-                    <option value="Approved">Approved</option>
-                    <option value="Rejected">Rejected</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
         </form>
       </div>
       <div class="slide-panel-header border-top d-flex justify-content-between">
@@ -14144,9 +14128,6 @@
           document.getElementById('regFiling').value = r.filingStrategy || '';
           document.getElementById('regBe').value = r.beStrategy || '';
           document.getElementById('regRemark').value = r.remark || '';
-          if (document.getElementById('regApprovalStatus')) {
-            document.getElementById('regApprovalStatus').value = r.status || 'Pending';
-          }
 
           if (r.document) {
             document.getElementById('regDocName').innerText = r.document;
@@ -14155,9 +14136,6 @@
         }
       } else {
         document.getElementById('regDrawerTitle').innerText = 'Add Regulatory Strategy';
-        if (document.getElementById('regApprovalStatus')) {
-          document.getElementById('regApprovalStatus').value = 'Pending';
-        }
         populateRegMultiSelects(null);
       }
 
@@ -14182,6 +14160,7 @@
       const hasDoc = !document.getElementById('regUploadedDoc').classList.contains('d-none');
       const docName = hasDoc ? document.getElementById('regDocName').innerText : null;
 
+      const existingReg = currentEditingRegId ? regulatoryStrategyList.find(l => l.id === currentEditingRegId) : null;
       const newReg = {
         id: currentEditingRegId || Date.now(),
         projectId: pid,
@@ -14196,7 +14175,7 @@
         filingStrategy: document.getElementById('regFiling').value,
         beStrategy: document.getElementById('regBe').value,
         remark: document.getElementById('regRemark').value,
-        status: document.getElementById('regApprovalStatus')?.value || 'Pending',
+        status: existingReg?.status || 'Draft',
         document: document.getElementById('regDocUpload').files.length > 0 ? document.getElementById('regDocUpload').files[0].name : (currentEditingRegId ? docName : null),
         lastUpdated: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
       };
